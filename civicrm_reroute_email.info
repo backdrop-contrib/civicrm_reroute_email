@@ -3,7 +3,6 @@ name = CiviCRM Reroute Email
 description = Reroute all CiviCRM emails to the specified email address.
 package = CiviCRM
 core = "7.x"
-version = "7.x-1.0"
 
 configure = admin/config/development/civicrm_reroute_email
 
