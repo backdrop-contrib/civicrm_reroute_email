@@ -1,6 +1,11 @@
 <?php
 
 /**
+ * @file
+ * Reroute all civicrm emails to a configurable destination.
+ */
+
+/**
  * Implements hook_menu().
  */
 function civicrm_reroute_email_menu() {
@@ -41,17 +46,20 @@ function civicrm_reroute_email_settings() {
 }
 
 /**
- * Implements hook_civicrm_alterMailParams( &$params ).
- * This hook is required to change the destination of outgoing emails.
+ * Implements hook_civicrm_alterMailParams().
  */
-function civicrm_reroute_email_civicrm_alterMailParams( &$params ) {
+function civicrm_reroute_email_civicrm_alterMailParams(&$params) {
   // Nothing to do if reroute is not enabled.
-  if ( !variable_get('civicrm_reroute_email_enable', 0) ) return;
+  if (!variable_get('civicrm_reroute_email_enable', 0)) {
+    return;
+  }
 
   $civicrm_reroute_email_address = trim(variable_get('civicrm_reroute_email_address'));
 
   // Nothing to do if reroute email is not set.
-  if ( !$civicrm_reroute_email_address ) return;
+  if (!$civicrm_reroute_email_address) {
+    return;
+  }
 
   $actual_recipient = $params['toEmail'];
 
