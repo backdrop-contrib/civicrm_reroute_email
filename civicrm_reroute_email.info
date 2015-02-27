@@ -7,4 +7,3 @@ core = "7.x"
 configure = admin/config/development/civicrm_reroute_email
 
 dependencies[] = civicrm
-

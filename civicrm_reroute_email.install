@@ -12,4 +12,3 @@ function civicrm_reroute_email_uninstall() {
   variable_del('civicrm_reroute_email_enable');
   variable_del('civicrm_reroute_email_address');
 }
-
