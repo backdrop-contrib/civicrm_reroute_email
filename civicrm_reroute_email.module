@@ -48,7 +48,7 @@ function civicrm_reroute_email_settings() {
 /**
  * Implements hook_civicrm_alterMailParams().
  */
-function civicrm_reroute_email_civicrm_alterMailParams(&$params) {
+function civicrm_reroute_email_civicrm_altermailparams(&$params) {
   // Nothing to do if reroute is not enabled.
   if (!variable_get('civicrm_reroute_email_enable', 0)) {
     return;
