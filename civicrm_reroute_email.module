@@ -38,8 +38,10 @@ function civicrm_reroute_email_config_info() {
  */
 function civicrm_reroute_email_settings() {
   $config = config('civicrm_reroute_email.settings');
-  $default_address = $config->get('');
-  $default_address = $default_address ?? config_get('system.core', 'site_mail');
+  $default_address = $config->get('address');
+  if (!$default_address) {
+    $default_address = config_get('system.core', 'site_mail');
+  }
 
   $form['#config'] = 'civicrm_reroute_email.settings';
   $form['enable'] = array(
