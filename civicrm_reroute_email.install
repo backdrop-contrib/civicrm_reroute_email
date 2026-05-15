@@ -6,9 +6,16 @@
  */
 
 /**
- * Implements hook_uninstall().
+ * Migrate civicrm reroute email variables to CMI.
  */
-function civicrm_reroute_email_uninstall() {
-  variable_del('civicrm_reroute_email_enable');
-  variable_del('civicrm_reroute_email_address');
+function civicrm_reroute_email_update_1001() {
+  // Prepare config object.
+  $config = config('civicrm_reroute_email.settings');
+
+  $config->set('enable', (bool) update_variable_get('civicrm_reroute_email_enable', FALSE));
+  $config->set('address', (string) update_variable_get('civicrm_reroute_email_address', ''));
+  $config->save();
+
+  update_variable_del('civicrm_reroute_email_enable');
+  update_variable_del('civicrm_reroute_email_address');
 }

@@ -1,14 +1,5 @@
-CiviCRM Reroute Email
-http://drupal.org/project/civicrm_reroute_email
-====================================================
+# CiviCRM Reroute Email
 
-====================================================
-CiviCRM Reroute Email is developed and maintained by
-Ratan <ratan.kuet@gmail.com>
-====================================================
-
-Description
------------
 This module will reroute all email sent from CiviCRM to the specified
 email address.
 
@@ -18,15 +9,15 @@ under development, we don't want to send accidental email to real users.
 Using this module we can prevent all the accidental email from CiviCRM.
 This will work for CiviCRM bulk mailing as well.
 
-Installation
-------------
+## Installation
+
 1. Enable the module.
 2. Go to Configuration > Development > CiviCRM Reroute Email.
 3. Enable CiviCRM rerouting and enter an email address to reroute all the
 emails to this address.
 
-Testing
--------
+## Testing
+
 1. Once installation and setup is done, you should verify whether rerouting is
 working or not.
 2. Go to a CiviCRM contact profile.
@@ -35,7 +26,19 @@ working or not.
 you set.
 5. The email will not go to the actual email of the contact.
 
-Permission
-----------
+## Permission
+
 User with the "Administer site configuration" permission can configure
 the settings.
+
+## License
+
+This project is GPL v2 software. See the LICENSE.txt file in this directory for complete text.
+
+## Maintainers
+
+- [Herb v/d Dool](https://github.com/herbdool)
+
+## Credit
+
+Ported to Backdrop by Herb v/d Dool. Drupal maintainer: [Ratan](https://www.drupal.org/u/ratankuet)
